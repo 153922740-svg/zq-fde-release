@@ -11,6 +11,7 @@ set -euo pipefail
 BASE="${FDE_BASE:-https://raw.githubusercontent.com/153922740-svg/zq-fde-release/main}"
 DL="${FDE_DL_BASE:-https://github.com/153922740-svg/zq-fde-release/releases/download}"
 DEST="${FDE_HOME:-$HOME/.fde-workbench}"
+PORT="${FDE_WORKBENCH_PORT:-18200}"
 VER_REQ="${FDE_VERSION:-}"
 QS="?t=$(date +%s)"
 [ -n "${FDE_TOKEN:-}" ] && QS="?access_token=${FDE_TOKEN}&t=$(date +%s)"
