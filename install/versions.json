@@ -1,0 +1,8 @@
+{
+  "latest": "1.4.1",
+  "updated": "2026-12-08",
+  "files": {
+    "fde-workbench-v1.4.1.zip": "15b23288274d602e977e8922bde37837e3ecd11341438c247a12b38919dcefa1"
+  },
+  "notes": "1.4.1: /line-dev dev chain (12 stations, pkg 21 files), 3 MCP tools, gate skeleton default exit-2"
+}
