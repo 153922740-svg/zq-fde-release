@@ -124,6 +124,10 @@ done
 fi
 
 say ""
-say "完成：FDE 工作台 $VER 已运行在 http://127.0.0.1:${PORT}"
-say "入口页：http://127.0.0.1:${PORT}/   产线开发：http://127.0.0.1:${PORT}/line-dev"
-[ -n "$BAK" ] && say "旧版备份：$BAK（确认无误后可删）"
+if [ "${FDE_SKIP_SERVICE:-0}" = "1" ]; then
+  say "完成：FDE 工作台 $VER 已装到 $DEST（未启动服务）"
+else
+  say "完成：FDE 工作台 $VER 已运行在 http://127.0.0.1:${PORT}"
+  say "入口页：http://127.0.0.1:${PORT}/   产线开发：http://127.0.0.1:${PORT}/line-dev"
+fi
+if [ -n "$BAK" ]; then say "旧版备份：$BAK（确认无误后可删）"; fi
