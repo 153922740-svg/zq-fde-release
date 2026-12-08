@@ -24,7 +24,7 @@ command -v curl >/dev/null || die "需要 curl"
 command -v unzip >/dev/null || die "需要 unzip"
 
 say "== 1/6 读取版本清单 =="
-curl -fsSL --max-time 30 "$BASE/versions.json$QS" -o "$TMP/versions.json" || die "版本清单拉取失败：$BASE/versions.json"
+curl -fsSL --max-time 30 "$BASE/install/versions.json$QS" -o "$TMP/versions.json" || die "版本清单拉取失败：$BASE/install/versions.json"
 if [ -n "$VER_REQ" ]; then VER="$VER_REQ"; else VER="$(sed -n 's/.*"latest"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$TMP/versions.json" | head -1)"; fi
 [ -n "${VER:-}" ] || die "版本清单里没有 latest 字段"
 ZIP="fde-workbench-v${VER}.zip"

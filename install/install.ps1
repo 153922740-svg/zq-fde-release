@@ -17,7 +17,7 @@ function Die($m) { Write-Output ("[X] " + $m); exit 1 }
 
 Say "== 1/6 fetch versions.json =="
 $vj = Join-Path $TMP "versions.json"
-try { Invoke-WebRequest -Uri "$BASE/versions.json" -OutFile $vj -UseBasicParsing -TimeoutSec 60 } catch { Die ("versions.json fetch failed: " + $_.Exception.Message) }
+try { Invoke-WebRequest -Uri "$BASE/install/versions.json" -OutFile $vj -UseBasicParsing -TimeoutSec 60 } catch { Die ("versions.json fetch failed: " + $_.Exception.Message) }
 $ver = $env:FDE_VERSION
 if (-not $ver) {
   $m = [regex]::Match((Get-Content $vj -Raw), '"latest"\s*:\s*"([^"]+)"')
