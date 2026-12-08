@@ -12,8 +12,8 @@ BASE="${FDE_BASE:-https://raw.githubusercontent.com/153922740-svg/zq-fde-release
 DL="${FDE_DL_BASE:-https://github.com/153922740-svg/zq-fde-release/releases/download}"
 DEST="${FDE_HOME:-$HOME/.fde-workbench}"
 VER_REQ="${FDE_VERSION:-}"
-QS=""
-[ -n "${FDE_TOKEN:-}" ] && QS="?access_token=${FDE_TOKEN}"
+QS="?t=$(date +%s)"
+[ -n "${FDE_TOKEN:-}" ] && QS="?access_token=${FDE_TOKEN}&t=$(date +%s)"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
