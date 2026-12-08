@@ -1,13 +1,15 @@
 #!/usr/bin/env bash
 # FDE 工作台 一键安装/升级（macOS / Linux）
 # 用法：
-#   curl -fsSL https://gitee.com/chen-boxue/fde-release/raw/master/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/153922740-svg/zq-fde-release/main/install.sh | bash
 #   自定义安装位：FDE_HOME=/opt/fde-workbench curl ... | bash
 # 说明：只替换程序目录，保留 work/（客户项目数据）与 data/
 set -euo pipefail
 
-BASE="${FDE_BASE:-https://gitee.com/chen-boxue/fde-release/raw/master}"
-DL="${FDE_DL_BASE:-https://gitee.com/chen-boxue/fde-release/releases/download}"
+# 发布源默认 GitHub 公开仓；可切 Gitee 或自建服务器：
+#   FDE_BASE=... FDE_DL_BASE=... bash install.sh
+BASE="${FDE_BASE:-https://raw.githubusercontent.com/153922740-svg/zq-fde-release/main}"
+DL="${FDE_DL_BASE:-https://github.com/153922740-svg/zq-fde-release/releases/download}"
 DEST="${FDE_HOME:-$HOME/.fde-workbench}"
 VER_REQ="${FDE_VERSION:-}"
 QS=""

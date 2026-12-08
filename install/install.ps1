@@ -1,11 +1,11 @@
 # FDE Workbench - one-line install/upgrade (Windows PowerShell)
 # Usage (PowerShell):
-#   iwr https://gitee.com/chen-boxue/fde-release/raw/master/install.ps1 -UseBasicParsing | iex
+#   iwr https://raw.githubusercontent.com/153922740-svg/zq-fde-release/main/install/install.ps1 -UseBasicParsing | iex
 # Options: $env:FDE_HOME = "C:\path"   $env:FDE_VERSION = "1.4.1"   $env:FDE_WORKBENCH_PORT = "18200"
 $ErrorActionPreference = "Stop"
 
-$BASE   = if ($env:FDE_BASE)   { $env:FDE_BASE }   else { "https://gitee.com/chen-boxue/fde-release/raw/master" }
-$DL     = if ($env:FDE_DL_BASE){ $env:FDE_DL_BASE }else { "https://gitee.com/chen-boxue/fde-release/releases/download" }
+$BASE   = if ($env:FDE_BASE)   { $env:FDE_BASE }   else { "https://raw.githubusercontent.com/153922740-svg/zq-fde-release/main" }
+$DL     = if ($env:FDE_DL_BASE){ $env:FDE_DL_BASE }else { "https://github.com/153922740-svg/zq-fde-release/releases/download" }
 $DEST   = if ($env:FDE_HOME)   { $env:FDE_HOME }   else { Join-Path $env:LOCALAPPDATA "fde-workbench" }
 $PORT   = if ($env:FDE_WORKBENCH_PORT) { $env:FDE_WORKBENCH_PORT } else { "18200" }
 $TASK   = "FDE-Workbench-$PORT"
